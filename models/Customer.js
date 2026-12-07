@@ -2,7 +2,7 @@ const mongoose=require('mongoose')
 
 const customerSchema = new mongoose.Schema({
 
-    shopeName:{
+    shopName:{
         type:String,
         trim:true,
         required:true

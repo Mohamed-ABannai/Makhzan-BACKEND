@@ -8,7 +8,8 @@ const inventorySchema = new mongoose.Schema({
     },
     sku:{
         type:String,
-        requried:true
+        requried:true,
+        unique:true
     },
     costPrice:{
         type:Number
