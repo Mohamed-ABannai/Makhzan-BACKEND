@@ -36,7 +36,7 @@ const userSchema = new mongoose.Schema(
     },
     avatar:{
       data:Buffer,
-      contentType: string
+      contentType: String
     }
   
   },
