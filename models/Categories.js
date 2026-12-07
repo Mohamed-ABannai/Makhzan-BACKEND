@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 
 const categoriesSchema = new mongoose.Schema(
   {
@@ -6,6 +6,7 @@ const categoriesSchema = new mongoose.Schema(
       type: String,
       trim: true,
       required: true,
+      unique: true,
     },
     description: {
       type: String,
@@ -15,11 +16,11 @@ const categoriesSchema = new mongoose.Schema(
       type: Number,
       required: true,
       unique: true,
+      min: 1,
     },
   },
-  { timestamps: true },
+  { timestamps: true }
 );
 
-const Categories = mongoose.model("Categories", categoriesSchema);
-
+const Categories = mongoose.model('Categories', categoriesSchema);
 module.exports = Categories;
