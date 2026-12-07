@@ -32,8 +32,11 @@ const inventorySchema = new mongoose.Schema({
     minStock:{
         type:Number,
         min:0
+    },
+    image:{
+        data: Buffer,
+        contentType: string
     }
-
 },{timestamps:true})
 
 const Inventory = mongoose.model('Inventory',inventorySchema)
