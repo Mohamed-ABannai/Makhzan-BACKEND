@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 
 const userSchema = new mongoose.Schema(
   {
@@ -7,49 +7,48 @@ const userSchema = new mongoose.Schema(
       required: true,
       unique: true,
       trim: true,
-      lowercase:true
+      lowercase: true,
     },
-      email:{
-      type:String,
-      required:true,
-      trim:true,
-      lowercase:true,
-      unique:true
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+      lowercase: true,
     },
-    firstName:{
-      type:String,
-      lowercase:true,
-      trim:true
+    firstName: {
+      type: String,
+      trim: true,
+      lowercase: true,
     },
-    lastName:{
-      type:String,
-      lowercase:true,
-      trim:true
-    },
-    role:{
-      type:String,
-      enum:['admin','staff'],
-      required:true,
+    lastName: {
+      type: String,
+      trim: true,
+      lowercase: true,
     },
     hashedPassword: {
       type: String,
-      required: true
+      required: true,
     },
-    avatar:{
-      data:Buffer,
-      contentType: String
-    }
-  
+    role: {
+      type: String,
+      enum: ['admin', 'staff'],
+      default: 'staff',
+      required: true,
+    },
+    avatar: {
+      data: Buffer,
+      contentType: String,
+    },
   },
-  { timestamps: true },
+  { timestamps: true }
 );
 
-userSchema.set("toJSON", {
+userSchema.set('toJSON', {
   transform: (document, returnedObject) => {
     delete returnedObject.hashedPassword;
   },
 });
 
-const User = mongoose.model("User", userSchema);
-
+const User = mongoose.model('User', userSchema);
 module.exports = User;
