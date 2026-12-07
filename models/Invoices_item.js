@@ -1,21 +1,24 @@
-const mongoose=require('mongoose')
+const mongoose = require('mongoose');
 
-const invociesItemSchema = new mongoose.Schema({
-
-    inventory:{
-        type:mongoose.Schema.Types.ObjectId,
-        required:true,
-        ref:'Inventory'
+const invoiceItemSchema = new mongoose.Schema(
+  {
+    inventory: {
+      type: mongoose.Schema.Types.ObjectId,
+      required: true,
+      ref: 'Inventory',
     },
-    quantity:{
-        type:Number,
+    quantity: {
+      type: Number,
+      required: true,
+      min: 1,
     },
-    unitPrice:{
-        type:Number
-    }
+    unitPrice: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+  },
+  { _id: false }
+);
 
-},{timestamps:true})
-
-const InvoicesItem = mongoose.model('InvoicesItem',invociesItemSchema)
-
-module.exports=InvoicesItem
+module.exports = invoiceItemSchema;
