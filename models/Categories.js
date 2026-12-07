@@ -12,7 +12,7 @@ const categoriesSchema = new mongoose.Schema({
         trim:true
     },
     code:{
-        type:number
+        type:Number
     }
 
 },{timestamps:true})

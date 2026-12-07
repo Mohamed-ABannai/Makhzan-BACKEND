@@ -35,7 +35,7 @@ const inventorySchema = new mongoose.Schema({
     },
     image:{
         data: Buffer,
-        contentType: string
+        contentType: String
     }
 },{timestamps:true})
 
