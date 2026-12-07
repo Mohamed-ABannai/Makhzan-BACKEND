@@ -9,10 +9,28 @@ const userSchema = new mongoose.Schema(
       trim: true,
       lowercase:true
     },
+      email:{
+      type:String,
+      required:true,
+      trim:true,
+      lowercase:true,
+      unique:true
+    },
+    firstName:{
+      type:String,
+      lowercase:true,
+      trim:true
+    },
+    lastName:{
+      type:String,
+      lowercase:true,
+      trim:true
+    },
     hashedPassword: {
       type: String,
       required: true
     },
+  
   },
   { timestamps: true },
 );
