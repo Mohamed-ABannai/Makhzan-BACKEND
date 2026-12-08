@@ -6,6 +6,8 @@ const connectToDB = require('./config/db.js');
 const { standardLimiter } = require('./middleware/rateLimiters');
 
 const authRoutes = require('./routes/auth.routes');
+const userRoutes = require('./routes/users.routes')
+
 
 const app = express();
 
@@ -15,6 +17,8 @@ app.use(morgan('dev'));
 app.use('/api', standardLimiter);
 
 app.use('/api/auth', authRoutes);
+app.use('/api/users',userRoutes)
+
 
 async function startServer() {
   const PORT = process.env.PORT || 3000;
