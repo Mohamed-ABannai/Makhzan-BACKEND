@@ -19,7 +19,7 @@ router.post('/', requireAdmin, async (req, res) => {
 
 })
 
-router.get('/', requireAdmin,async (req, res) => {
+router.get('/', requireAdmin, async (req, res) => {
 
     try {
 
@@ -35,23 +35,49 @@ router.get('/', requireAdmin,async (req, res) => {
 
 })
 
-router.get('/:id',requireAdmin,async(req,res)=>{
+router.get('/:id', requireAdmin, async (req, res) => {
 
     try {
 
-        const oneUser= await User.findById(req.params.id)
+        const oneUser = await User.findById(req.params.id)
         res.status(200).json(oneUser)
 
         console.log(oneUser)
-        
+
     } catch (error) {
 
-        console.log('message: '+error)
-        
+        console.log('message: ' + error)
+
     }
 
 
 })
 
+router.put('/:id',requireAdmin ,async (req, res) => {
+
+    try {
+
+        const updateUser = await User.findByIdAndUpdate(req.params.id, req.body)
+        res.status(200).json(updateUser)
+        console.log(updateUser)
+    } catch (error) {
+        console.log('message:' + error)
+    }
+
+})
+
+router.delete('/:id', requireAdmin,async (req, res) => {
+
+    try {
+
+        const deleteUser= await User.findByIdAndDelete(req.params.id)
+        res.status(200).json(deleteUser)
+        console.log(deleteUser)
+
+    } catch (error) {
+        console.log('message: ' + error)
+    }
+
+})
 
 module.exports = router;
