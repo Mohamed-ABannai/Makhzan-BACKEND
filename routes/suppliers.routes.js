@@ -1,7 +1,8 @@
 const router = require('express').Router();
 const Suppliers = require('../models/Suppliers')
 const requireAdmin = require('../middleware/requireAdmin')
-const validateObjectId = require('../middleware/validateObjectId')
+const validateObjectId = require('../middleware/validateObjectId');
+const requireStaff = require('../middleware/requireStaff');
 
 router.post('/',requireAdmin,async (req, res) => {
 
@@ -21,7 +22,7 @@ router.post('/',requireAdmin,async (req, res) => {
 
 })
 
-router.get('/',validateObjectId,async(req,res)=>{
+router.get('/',requireAdmin,requireStaff,async(req,res)=>{
 
     try {
 
@@ -35,7 +36,7 @@ router.get('/',validateObjectId,async(req,res)=>{
     }
 })
 
-router.get('/:id',validateObjectId,async(req,res)=>{
+router.get('/:id',requireAdmin,requireStaff,async(req,res)=>{
 
     try {
 
