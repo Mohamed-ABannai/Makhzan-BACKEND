@@ -20,7 +20,6 @@ app.use(morgan('dev'));
 app.use('/api', standardLimiter);
 app.use('/api/categories', categoriesRoutes);
 app.use('/api/inventory', inventoryRoutes);
-const invoicesRoutes = require('./routes/invoices.routes');
 
 
 app.use('/api/auth', authRoutes);
