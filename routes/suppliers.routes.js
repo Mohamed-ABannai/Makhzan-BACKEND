@@ -22,7 +22,7 @@ router.post('/',requireAdmin,async (req, res) => {
 
 })
 
-router.get('/',requireAdmin,requireStaff,async(req,res)=>{
+router.get('/',async(req,res)=>{
 
     try {
 
@@ -36,7 +36,7 @@ router.get('/',requireAdmin,requireStaff,async(req,res)=>{
     }
 })
 
-router.get('/:id',requireAdmin,requireStaff,async(req,res)=>{
+router.get('/:id',async(req,res)=>{
 
     try {
 

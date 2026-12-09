@@ -2,9 +2,8 @@ const router = require('express').Router();
 const Customer = require('../models/Customer')
 const requireAdmin = require('../middleware/requireAdmin')
 const validateObjectId = require('../middleware/validateObjectId');
-const requireStaff = require('../middleware/requireStaff');
 
-router.post('/',requireAdmin,requireStaff,async(req,res)=>{
+router.post('/',async(req,res)=>{
 
     try {
         const {shopName,contactName,phone,address}=req.body
@@ -18,7 +17,7 @@ router.post('/',requireAdmin,requireStaff,async(req,res)=>{
     }
 })
 
-router.get('/',requireAdmin,requireStaff,async(req,res)=>{
+router.get('/',async(req,res)=>{
 
     try{
         const allCustomers= await Customer.find()
@@ -33,7 +32,7 @@ router.get('/',requireAdmin,requireStaff,async(req,res)=>{
 
 })
 
-router.get('/:id',requireAdmin,requireStaff,async(req,res)=>{
+router.get('/:id',async(req,res)=>{
 
     try{
         const oneCustomer= await Customer.findById(req.params.id)
@@ -48,7 +47,7 @@ router.get('/:id',requireAdmin,requireStaff,async(req,res)=>{
 
 })
 
-router.put('/:id',requireAdmin,requireStaff,async(req,res)=>{
+router.put('/:id',async(req,res)=>{
 
     try{
         const updateCustomer= await Customer.findByIdAndUpdate(req.params.id,req.body,{runValidators:true})
