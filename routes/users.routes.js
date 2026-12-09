@@ -57,7 +57,7 @@ router.put('/:id',requireAdmin ,async (req, res) => {
 
     try {
 
-        const updateUser = await User.findByIdAndUpdate(req.params.id, req.body)
+        const updateUser = await User.findByIdAndUpdate(req.params.id, req.body,{runValidators:true})
         res.status(200).json(updateUser)
         console.log(updateUser)
     } catch (error) {
