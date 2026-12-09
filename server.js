@@ -11,6 +11,7 @@ const userRoutes = require('./routes/users.routes')
 const supplierRoutes=require('./routes/suppliers.routes.js')
 const customerRoutes=require('./routes/customers.routes.js')
 const inventoryRoutes = require('./routes/inventory.routes');
+const invoicesRoutes = require('./routes/invoices.routes');
 
 const app = express();
 
