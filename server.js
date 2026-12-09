@@ -7,6 +7,9 @@ const { standardLimiter } = require('./middleware/rateLimiters');
 const categoriesRoutes = require('./routes/categories.routes');
 
 const authRoutes = require('./routes/auth.routes');
+const userRoutes = require('./routes/users.routes')
+const supplierRoutes=require('./routes/suppliers.routes.js')
+const customerRoutes=require('./routes/customers.routes.js')
 
 const app = express();
 
@@ -18,6 +21,9 @@ app.use('/api/categories', categoriesRoutes);
 
 
 app.use('/api/auth', authRoutes);
+app.use('/api/users',userRoutes)
+app.use('/api/suppliers',supplierRoutes)
+app.use('/api/customers',customerRoutes)
 
 async function startServer() {
   const PORT = process.env.PORT || 3000;
