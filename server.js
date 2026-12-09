@@ -20,11 +20,15 @@ app.use(morgan('dev'));
 app.use('/api', standardLimiter);
 app.use('/api/categories', categoriesRoutes);
 app.use('/api/inventory', inventoryRoutes);
+const invoicesRoutes = require('./routes/invoices.routes');
+
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users',userRoutes)
 app.use('/api/suppliers',supplierRoutes)
 app.use('/api/customers',customerRoutes)
+app.use('/api/invoices',invoicesRoutes)
+
 
 async function startServer() {
   const PORT = process.env.PORT || 3000;
