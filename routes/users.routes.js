@@ -1,12 +1,13 @@
 const router = require('express').Router();
 const User = require('../models/User')
 const requireAdmin = require('../middleware/requireAdmin')
+const upload = require('../middleware/upload')
 
-router.post('/', requireAdmin, async (req, res) => {
+router.post('/', requireAdmin,upload.single('avatar') ,async (req, res) => {
     try {
         const { username, email, firstName, lastName, hashedPassword } = req.body
         const createStaff = await User.create({
-            username, email, firstName, lastName, hashedPassword
+            username, email, firstName, lastName, hashedPassword,avatar: req.file?.buffer
         })
 
         res.status(201).json(createStaff)
