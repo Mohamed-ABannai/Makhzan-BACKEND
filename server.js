@@ -11,7 +11,6 @@ const userRoutes = require('./routes/users.routes')
 const supplierRoutes=require('./routes/suppliers.routes.js')
 const customerRoutes=require('./routes/customers.routes.js')
 const inventoryRoutes = require('./routes/inventory.routes');
-const invoicesRoutes = require('./routes/invoices.routes');
 
 const app = express();
 
@@ -21,13 +20,15 @@ app.use(morgan('dev'));
 app.use('/api', standardLimiter);
 app.use('/api/categories', categoriesRoutes);
 app.use('/api/inventory', inventoryRoutes);
-app.use('/api/invoices',invoicesRoutes)
+const invoicesRoutes = require('./routes/invoices.routes');
 
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users',userRoutes)
 app.use('/api/suppliers',supplierRoutes)
 app.use('/api/customers',customerRoutes)
+app.use('/api/invoices',invoicesRoutes)
+
 
 async function startServer() {
   const PORT = process.env.PORT || 3000;
