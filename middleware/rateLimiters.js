@@ -3,7 +3,7 @@ const rateLimit = require("express-rate-limit");
 const standardLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
 
-  max: 100, // Limit each IP to 100 requests per window
+  max: 3000, // Limit each IP to 3000 requests per window
 
   standardHeaders: true,
 
