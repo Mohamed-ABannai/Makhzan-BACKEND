@@ -3,23 +3,46 @@ const User = require('../models/User')
 const requireAdmin = require('../middleware/requireAdmin')
 const upload = require('../middleware/upload')
 const bcrypt = require('bcrypt');
+const sendStaffEmail= require('../utils/sendStaffEmail')
 
-router.post('/', requireAdmin,upload.single('avatar') ,async (req, res) => {
+router.post('/', requireAdmin, upload.single('avatar'), async (req, res) => {
     try {
-        const { username, email, firstName, lastName, password  } = req.body
-                const hashedPassword = await bcrypt.hash(password, 12)
+        const { username, email, firstName, lastName, password } = req.body;
+
+        const hashedPassword = await bcrypt.hash(password, 12);
 
         const createStaff = await User.create({
-            username, email, firstName, lastName, hashedPassword, avatar: {data: req.file?.buffer,contentType: req.file?.mimetype}
-        })
+            username,
+            email,
+            firstName,
+            lastName,
+            hashedPassword,
+            avatar: {
+                data: req.file?.buffer,
+                contentType: req.file?.mimetype
+            }
+        });
 
-        res.status(201).json(createStaff)
-    }
-    catch (err) {
-        console.log('message:' + err)
-    }
+        let emailSent = false;
 
-})
+        try {
+            await sendStaffEmail(email, username, password, firstName);
+            emailSent = true;
+        } catch (error) {
+            console.log('Email error:', error.message);
+        }
+
+        res.status(201).json({
+            message: 'Staff created successfully',
+            emailSent
+        });
+
+    } catch (error) {
+        res.status(400).json({
+            message: error.message
+        });
+    }
+});
 
 router.get('/', requireAdmin, async (req, res) => {
 
