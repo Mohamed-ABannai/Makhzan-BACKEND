@@ -2,7 +2,7 @@
 
 ## Overview
 
-Makhzan is a full-stack MERN internal management dashboard built for wholesale businesses that purchase stock from suppliers and sell in bulk to retail shops. It replaces manual spreadsheets with a centralized, role-controlled platform for managing suppliers, product categories, warehouse inventory, retail shop accounts, and multi-item paid sales invoices—automatically updating stock levels in real time and preventing overselling.
+Makhzan is a full-stack MERN internal management dashboard built for wholesale businesses that purchase stock from suppliers and sell in bulk to retail shops. It replaces manual spreadsheets with a centralized, role-controlled platform for managing suppliers, product categories, warehouse inventory, retail shop accounts, and multi-item paid sales invoices automatically updating stock levels in real time and preventing overselling.
 
 ## Related Links
 
